@@ -1,0 +1,86 @@
+// V3: priorizar la tarea, mantener el contexto y leer documentos sin desplazamiento lateral.
+body { font-size:15px; }
+::selection { background:#f6ccd2; color:#17191d; }
+input,textarea { caret-color:$primary; }
+:where(a,button,input,select,textarea,summary):focus-visible { outline:2px solid $primary; outline-offset:3px; }
+.local-banner { font-size:13px; color:var(--muted); margin:-4px 0 18px; }
+.panel-subtitle,.metric-foot,.chart-note,.chart-data,.chart-key,.chart-invoices p,.chart-invoices small,.chart-detail-footer p,.table small,.table thead th { font-size:13px; }
+.chart-month-label,.chart-scale { font-size:12px; }
+.chart-key { flex-shrink:0; max-width:150px; align-self:flex-start; }
+.mobile-detail-label { display:none; }
+.project-map>summary,.first-steps>summary { padding:15px 20px; min-height:48px; font-weight:500; }
+.first-steps ol { padding:0 28px 18px 44px; margin:0; }
+.first-steps li { padding:6px 0; }
+.query-status { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.query-status p { flex:1 1 240px; margin:0; color:var(--muted); font-size:13px; }
+.metric-grid:has(#module-total)>div { flex:1; width:50%; max-width:none; }
+#invoice-filters { padding:16px 20px; }
+.invoice-filter-panel>input { max-width:680px; }
+.invoice-filter-panel summary,.modal-body summary { min-height:44px; display:list-item; padding:10px 0; }
+.invoice-filter-panel details>summary { color:var(--ink); font-weight:500; }
+.overview-breakdown { padding:0 20px 8px; }
+.overview-entity { display:flex; gap:16px; justify-content:space-between; align-items:center; padding:16px 0; color:var(--ink); text-decoration:none; border-top:1px solid var(--rule); }
+.overview-entity:hover strong { text-decoration:underline; }
+.overview-entity>span { min-width:0; }
+.overview-entity small { display:block; margin-top:4px; color:var(--muted); }
+.overview-entity>strong { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.support-documents { padding:0 20px 16px; }
+.support-documents>a { display:block; padding:12px 0; border-top:1px solid var(--rule); }
+.support-documents p { color:var(--muted); font-size:13px; margin:8px 0 0; }
+.bar-chart { height:262px; grid-template-columns:50px minmax(0,1fr); }
+.chart-scroll { overflow-x:auto; overflow-y:hidden; padding-bottom:30px; }
+.chart-plot { min-width:720px; height:230px; }
+.chart-scale { height:230px; }
+.chart-month { gap:4px; }
+button.chart-bar { height:100%; width:24px; background:transparent; border-radius:0; position:relative; }
+button.chart-bar.expense { background:transparent; }
+button.chart-bar::before { content:''; position:absolute; inset:auto 0 0; height:var(--bar-height); background:var(--issued); border-radius:3px 3px 0 0; }
+button.chart-bar.expense::before { background:var(--received); }
+// La selección sigue el importe visible; el botón conserva su área táctil ampliada.
+button.chart-bar:is([aria-pressed="true"],:focus-visible) { outline:none; }
+button.chart-bar[aria-pressed="true"]::before { outline:2px solid var(--ink); outline-offset:0; }
+button.chart-bar:focus-visible::before { outline:2px solid $primary; outline-offset:2px; }
+.chart-data .table { min-width:0; }
+.chart-data .table>:not(caption)>*>* { padding:8px; }
+.chart-invoices { max-height:none; overflow:visible; }
+.report-preview { padding:16px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+.report-preview-documents { list-style:none; padding:0; margin:12px 0 0; max-height:280px; overflow:auto; }
+.report-preview-documents li { padding:12px 0; display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--rule); }
+.report-preview-documents small { display:block; color:var(--muted); margin-top:4px; }
+.report-preview-documents li>strong { white-space:nowrap; font-variant-numeric:tabular-nums; }
+#generated-status { font-weight:500; }
+#report-context { background:#f3f5f7; padding:12px; border-radius:8px; font-size:13px; }
+.import-preview { max-height:300px; overflow:auto; }
+.import-row { display:grid; gap:4px; padding:12px 0; border-bottom:1px solid var(--rule); font-size:13px; }
+.import-row span { overflow-wrap:anywhere; }
+.modal-footer { background:white; gap:8px; }
+.form-check-input { flex-shrink:0; }
+.empty-state { white-space:normal; min-width:0; }
+@media(max-width:767.98px) {
+ .responsive-records { display:block; min-width:0 !important; width:100%; }
+ .responsive-records thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .responsive-records tbody { display:block; }
+ .responsive-records tr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 12px; padding:12px 16px; border-bottom:1px solid var(--rule); }
+ .responsive-records tr[hidden] { display:none; }
+ .responsive-records td { display:block; padding:8px 0 !important; white-space:normal !important; min-width:0 !important; max-width:none !important; border:0 !important; overflow-wrap:anywhere; text-align:left !important; }
+ .responsive-records td::before { content:attr(data-label); display:block; color:var(--muted); font-size:12px; font-weight:400; margin-bottom:4px; }
+ .responsive-records td:first-child,.responsive-records td:nth-child(2),.responsive-records td:nth-child(3),.responsive-records td:last-child { grid-column:1/-1; }
+ .responsive-records td.empty-state { grid-column:1/-1; }
+ .responsive-records td.empty-state::before { display:none; }
+ .responsive-records td>div.d-flex { justify-content:flex-start !important; flex-wrap:wrap; }
+ .responsive-records td details { min-width:0; max-width:none; }
+ .responsive-records .local-history { max-width:none; min-width:0; }
+ .responsive-records tr:has([data-record-history]):not(:has(td:first-child>details[open])) td:nth-child(n+3):not(.amount) { display:none; }
+ .mobile-detail-label { display:inline-block; margin-left:12px; font-size:12px; font-weight:400; color:var(--muted); }
+ .table-responsive:has(.responsive-records) { overflow:visible; }
+ .overview-entity { flex-wrap:wrap; gap:8px; }
+ .report-preview-documents li { flex-wrap:wrap; gap:6px; }
+ .bar-chart { margin:0 12px; height:262px; }
+ .chart-month-label { font-size:12px; }
+ .chart-plot,.chart-scale { height:230px; }
+ .query-status .btn { flex:1 1 100%; }
+ .modal-dialog { margin:8px; }
+ .modal-content { max-height:calc(100dvh - 16px); }
+ .modal-footer .btn { flex:1; }
+ .permission-row label { font-size:14px; }
+}

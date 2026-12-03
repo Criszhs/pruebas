@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dazzle Services: compras, ventas y reportes. Prototipo versión cuatro con datos guardados en este navegador.">
+  <meta name="theme-color" content="#eef0eb">
+  <link rel="preload" href="vendor/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Dashboard · Dazzle Services · V4</title>
+  <link rel="icon" href="images/dazzle.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/admin-reducido.css">
+  <script defer src="vendor/bootstrap.bundle.min.js"></script><script defer src="js/demo-data.js"></script><script defer src="js/document-query.js"></script><script defer src="js/local-data.js"></script><script defer src="js/chart-explorer.js"></script><script defer src="js/workspace-views.js"></script><script defer src="js/app.js"></script><script defer src="js/transfer.js"></script><script defer src="js/workspace.js"></script>
+</head><body data-page="dashboard">
+<a class="skip-link btn btn-primary" href="#contenido">Saltar al contenido</a>
+<noscript><p class="alert alert-warning">Activa JavaScript para usar la demostración funcional.</p></noscript><div class="app-shell" id="app-shell" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Menú principal"><button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Cerrar menú lateral"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    <a class="brand" href="dashboard.html" aria-label="DAZZLE SERVICES EIRL, inicio"><span class="brand-mark">D.</span><strong translate="no">DAZZLE</strong><small>SERVICES EIRL</small></a>
+    <nav class="sidebar-scroll">
+      <div class="nav-section">PRINCIPAL</div>
+      <a class="nav-link active" href="dashboard.html" aria-current="page"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span></a>
+      <div class="nav-section">VENTAS</div>
+      <a class="nav-link" href="ventas.html"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>Ingresos y ventas</span></a>
+<a class="nav-link" href="facturas-emitidas.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>Facturas emitidas</span></a>
+<a class="nav-link" href="ordenes-compra.html"><i class="bi bi-file-earmark-check" aria-hidden="true"></i><span>Órdenes de clientes</span></a>
+<a class="nav-link" href="cotizaciones.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Cotizaciones</span></a>
+      <div class="nav-section">COMPRAS</div>
+      <a class="nav-link" href="compras.html"><i class="bi bi-bag-check" aria-hidden="true"></i><span>Gastos y compras</span></a>
+<a class="nav-link" href="facturas-recibidas.html"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><span>Facturas recibidas</span></a>
+<a class="nav-link" href="proveedores.html"><i class="bi bi-building" aria-hidden="true"></i><span>Proveedores</span></a>
+      <div class="nav-section">ANÁLISIS</div>
+      <a class="nav-link" href="reportes.html"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Reportes</span></a>
+      <div class="nav-section">CONFIGURACIONES</div>
+      <a class="nav-link" href="usuarios.html"><i class="bi bi-people" aria-hidden="true"></i><span>Autenticación y usuarios</span></a>
+
+    </nav>
+    <div class="sidebar-footer dropup">
+      <button class="user-button" id="user-menu-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Abrir menú de usuario">
+        <span class="user-avatar">AD</span><span class="flex-grow-1"><span class="user-name" data-user-name>Administrador</span><span class="user-email" data-user-email>admin@dazzle.example</span></span><i class="bi bi-chevron-expand" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown-menu user-menu" aria-labelledby="user-menu-button">
+        <li><button class="dropdown-item" data-action="profile"><i class="bi bi-person" aria-hidden="true"></i> &nbsp; Mi perfil</button></li>
+        <li><button class="dropdown-item" data-action="password"><i class="bi bi-shield-lock" aria-hidden="true"></i> &nbsp; Cambiar contraseña</button></li>
+        <li><button class="dropdown-item" data-action="preferences"><i class="bi bi-sliders" aria-hidden="true"></i> &nbsp; Preferencias</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item text-danger" data-action="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> &nbsp; Cerrar sesión</button></li>
+      </ul>
+    </div>
+  </aside>
+  <button class="sidebar-overlay" type="button" aria-label="Cerrar menú lateral" tabindex="-1"></button>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-path d-flex align-items-center gap-3"><button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir o cerrar menú" aria-controls="sidebar" aria-expanded="true"><i class="bi bi-list" aria-hidden="true"></i></button><p class="topbar-title">Resumen del negocio</p></div>
+      <div class="d-flex align-items-center gap-3"><span class="version-label">Prototipo V4</span><span class="topbar-meta">Datos locales</span><div class="dropdown"><button class="icon-button position-relative" id="notifications" data-bs-toggle="dropdown" aria-label="Información del prototipo" aria-expanded="false"><i class="bi bi-info-circle" aria-hidden="true"></i></button><div class="dropdown-menu dropdown-menu-end p-3" style="width: 280px" aria-labelledby="notifications"><strong class="d-block mb-2">Avisos del prototipo</strong><p class="small mb-2">Los registros se guardan únicamente en este navegador. Usa datos ficticios.</p><p class="small mb-0">Los totales no acreditan cobros, pagos ni utilidad.</p><a class="small d-block mt-3" data-context href="reportes.html?nuevo=1&tipo=facturacion">Preparar reporte de facturas →</a></div></div><span class="user-avatar d-none d-sm-grid" aria-hidden="true">AD</span></div>
+    </header>
+    <main class="content" id="contenido" tabindex="-1">
+      <div class="page-intro"><div><h1>Dashboard</h1><p>Consulta tu facturación y continúa con tus compras, ventas o reportes.</p></div><div class="intro-actions"><a class="btn btn-primary" href="reportes.html"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> &nbsp; Ver reportes</a><nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Inicio</a></li><li class="breadcrumb-item">Resumen</li><li class="breadcrumb-item active" aria-current="page">Dashboard</li></ol></nav></div></div>
+<p class="local-banner">Demostración local · Usa datos ficticios. Los registros se guardan solo en este navegador.</p>
+      
+<div class="dashboard-period-bar"><div class="period-filter"><div><label class="form-label small" for="period-year">Año</label><select class="form-select" id="period-year" name="period-year"></select></div><div><label class="form-label small" for="period-month">Mes</label><select class="form-select" id="period-month" name="period-month"><option value="">Todo el año</option><option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option><option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></div></div><p class="period-caption" id="dashboard-period"></p></div>
+<section class="data-observatory" aria-label="Resumen de facturas"><div class="row g-3 mb-3 metric-grid">
+<div class="col-6 col-xl-3"><section class="metric" aria-label="Facturas emitidas"><div class="metric-top"><span class="metric-label">Facturas emitidas</span><span class="metric-icon"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></div><strong class="metric-value" id="dashboard-income">—</strong><div class="metric-foot">Importe facturado</div></section></div>
+<div class="col-6 col-xl-3"><section class="metric" aria-label="Facturas recibidas"><div class="metric-top"><span class="metric-label">Facturas recibidas</span><span class="metric-icon"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span></div><strong class="metric-value" id="dashboard-expense">—</strong><div class="metric-foot">Importe facturado</div></section></div>
+<div class="col-6 col-xl-3"><section class="metric" aria-label="Documentos emitidos"><div class="metric-top"><span class="metric-label">Documentos emitidos</span><span class="metric-icon"><i class="bi bi-files" aria-hidden="true"></i></span></div><strong class="metric-value" id="dashboard-issued-count">—</strong><div class="metric-foot">Facturas del período</div></section></div>
+<div class="col-6 col-xl-3"><section class="metric" aria-label="Documentos recibidos"><div class="metric-top"><span class="metric-label">Documentos recibidos</span><span class="metric-icon"><i class="bi bi-files" aria-hidden="true"></i></span></div><strong class="metric-value" id="dashboard-received-count">—</strong><div class="metric-foot">Facturas del período</div></section></div>
+</div><p class="report-note mb-3">Facturación registrada. Estos importes no acreditan cobros, pagos ni utilidad.</p>
+<div class="explorer-layout"><section class="panel explorer-panel" aria-labelledby="chart-heading"><div class="panel-heading"><div><h2 class="panel-title" id="chart-heading">Explora tu facturación</h2><p class="panel-subtitle" id="chart-year-context"></p></div><button type="button" class="icon-button" id="chart-download" aria-label="Descargar valores del gráfico en CSV"><i class="bi bi-download" aria-hidden="true"></i></button></div>
+<div class="explorer-controls"><div class="segmented" role="group" aria-label="Agrupación del gráfico"><button type="button" data-chart-grouping="month" aria-pressed="true">Mensual</button><button type="button" data-chart-grouping="quarter" aria-pressed="false">Trimestral</button></div><div class="series-controls" role="group" aria-label="Series visibles"><button type="button" data-chart-series="venta" aria-pressed="true"><span></span>Emitidas</button><button type="button" data-chart-series="compra" aria-pressed="true"><span></span>Recibidas</button></div></div>
+<div class="bar-chart" id="movement-chart" role="group" aria-label="Importes de facturas por período"></div><p class="chart-note">Pasa el cursor para ver el monto. Selecciona una barra para explorar sus documentos. Con teclado: flechas y Enter.</p><details class="chart-data"><summary>Ver los datos en una tabla</summary><div class="table-responsive"><table class="table"><caption class="visually-hidden">Valores del gráfico en soles</caption><thead><tr><th>Período</th><th class="text-end">Emitidas</th><th class="text-end">Recibidas</th></tr></thead><tbody id="chart-values"></tbody></table></div></details></section>
+<aside class="panel chart-inspector" id="chart-inspector" aria-label="Detalle de la selección del gráfico"></aside></div></section>
+<section class="panel mb-4"><div class="panel-heading"><div><h2 class="panel-title">Facturas del período</h2><p class="panel-subtitle" id="recent-caption">Documentos recientes de la consulta</p></div><a href="reportes.html?nuevo=1&tipo=facturacion" data-context>Preparar reporte <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div><div class="table-responsive"><table class="table"><caption class="visually-hidden">Facturas del período</caption><thead><tr><th scope="col">Factura / detalle</th><th scope="col">Cliente o proveedor</th><th scope="col">Concepto</th><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col" class="text-end">Importe</th><th scope="col">Operaciones</th></tr></thead><tbody id="recent-rows"></tbody></table></div><div class="panel-footer"><span>Moneda: soles (S/)</span><a href="facturas-emitidas.html" data-context>Consultar todas las emitidas <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="facturas-recibidas.html" data-context>Consultar todas las recibidas <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div></section>
+<section class="panel mb-4"><div class="panel-heading"><div><h2 class="panel-title">Tu espacio de trabajo</h2><p class="panel-subtitle">Documentos del período y directorios del sistema, según tus permisos.</p></div></div><div class="module-coverage" id="module-coverage"></div></section>
+<details class="panel preview mb-4" id="activity-panel"><summary><div><h2>Actividad y correcciones</h2><p>Consulta autor, motivo y valores anteriores de cada cambio.</p></div></summary><div id="workspace-activity"></div></details>
+      <footer class="app-footer"><span>© 2026 Dazzle Services EIRL · Prototipo V4</span><span>Demostración local &nbsp;·&nbsp; <a href="dashboard.html">Inicio</a></span></footer>
+    </main>
+  </div>
+</div>
+<div class="modal fade" id="account-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="modal-title">Mi perfil</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body" id="modal-body"></div></div></div></div>
+<div class="visually-hidden" role="status" aria-live="polite" id="status"></div>
+</body></html>

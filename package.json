@@ -1,0 +1,27 @@
+{
+  "name": "dazzle-services-prototipo-v4",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Demostración funcional local de los nueve módulos de Dazzle Services",
+  "scripts": {
+    "sass": "sass --load-path=node_modules --load-path=../node_modules --silence-deprecation=import,global-builtin,color-functions sass/custom.scss css/custom.css --style=expanded",
+    "build": "purgecss --css css/custom.css --content index.html --output css/reducido.css",
+    "build:admin": "node scripts/build-admin.cjs",
+    "build:all": "npm run pages && npm run sass && npm run build && npm run build:admin",
+    "start": "node scripts/serve.cjs",
+    "pages": "node scripts/generate-pages.cjs"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.8",
+    "bootstrap-icons": "1.13.1"
+  },
+  "devDependencies": {
+    "purgecss": "7.0.2",
+    "sass": "1.93.2"
+  },
+  "overrides": {
+    "purgecss": {
+      "postcss-selector-parser": "7.1.6"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dazzle Services: compras, ventas y reportes. Prototipo versión cuatro con datos guardados en este navegador.">
+  <meta name="theme-color" content="#eef0eb">
+  <link rel="preload" href="vendor/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Proveedores · Dazzle Services · V4</title>
+  <link rel="icon" href="images/dazzle.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/admin-reducido.css">
+  <script defer src="vendor/bootstrap.bundle.min.js"></script><script defer src="js/demo-data.js"></script><script defer src="js/document-query.js"></script><script defer src="js/local-data.js"></script><script defer src="js/chart-explorer.js"></script><script defer src="js/workspace-views.js"></script><script defer src="js/app.js"></script><script defer src="js/transfer.js"></script><script defer src="js/workspace.js"></script>
+</head><body data-page="proveedores">
+<a class="skip-link btn btn-primary" href="#contenido">Saltar al contenido</a>
+<noscript><p class="alert alert-warning">Activa JavaScript para usar la demostración funcional.</p></noscript><div class="app-shell" id="app-shell" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Menú principal"><button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Cerrar menú lateral"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    <a class="brand" href="dashboard.html" aria-label="DAZZLE SERVICES EIRL, inicio"><span class="brand-mark">D.</span><strong translate="no">DAZZLE</strong><small>SERVICES EIRL</small></a>
+    <nav class="sidebar-scroll">
+      <div class="nav-section">PRINCIPAL</div>
+      <a class="nav-link" href="dashboard.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span></a>
+      <div class="nav-section">VENTAS</div>
+      <a class="nav-link" href="ventas.html"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>Ingresos y ventas</span></a>
+<a class="nav-link" href="facturas-emitidas.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>Facturas emitidas</span></a>
+<a class="nav-link" href="ordenes-compra.html"><i class="bi bi-file-earmark-check" aria-hidden="true"></i><span>Órdenes de clientes</span></a>
+<a class="nav-link" href="cotizaciones.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Cotizaciones</span></a>
+      <div class="nav-section">COMPRAS</div>
+      <a class="nav-link" href="compras.html"><i class="bi bi-bag-check" aria-hidden="true"></i><span>Gastos y compras</span></a>
+<a class="nav-link" href="facturas-recibidas.html"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><span>Facturas recibidas</span></a>
+<a class="nav-link active" href="proveedores.html" aria-current="page"><i class="bi bi-building" aria-hidden="true"></i><span>Proveedores</span></a>
+      <div class="nav-section">ANÁLISIS</div>
+      <a class="nav-link" href="reportes.html"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Reportes</span></a>
+      <div class="nav-section">CONFIGURACIONES</div>
+      <a class="nav-link" href="usuarios.html"><i class="bi bi-people" aria-hidden="true"></i><span>Autenticación y usuarios</span></a>
+
+    </nav>
+    <div class="sidebar-footer dropup">
+      <button class="user-button" id="user-menu-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Abrir menú de usuario">
+        <span class="user-avatar">AD</span><span class="flex-grow-1"><span class="user-name" data-user-name>Administrador</span><span class="user-email" data-user-email>admin@dazzle.example</span></span><i class="bi bi-chevron-expand" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown-menu user-menu" aria-labelledby="user-menu-button">
+        <li><button class="dropdown-item" data-action="profile"><i class="bi bi-person" aria-hidden="true"></i> &nbsp; Mi perfil</button></li>
+        <li><button class="dropdown-item" data-action="password"><i class="bi bi-shield-lock" aria-hidden="true"></i> &nbsp; Cambiar contraseña</button></li>
+        <li><button class="dropdown-item" data-action="preferences"><i class="bi bi-sliders" aria-hidden="true"></i> &nbsp; Preferencias</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button class="dropdown-item text-danger" data-action="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> &nbsp; Cerrar sesión</button></li>
+      </ul>
+    </div>
+  </aside>
+  <button class="sidebar-overlay" type="button" aria-label="Cerrar menú lateral" tabindex="-1"></button>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-path d-flex align-items-center gap-3"><button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir o cerrar menú" aria-controls="sidebar" aria-expanded="true"><i class="bi bi-list" aria-hidden="true"></i></button><p class="topbar-title">Proveedores</p></div>
+      <div class="d-flex align-items-center gap-3"><span class="version-label">Prototipo V4</span><span class="topbar-meta">Datos locales</span><div class="dropdown"><button class="icon-button position-relative" id="notifications" data-bs-toggle="dropdown" aria-label="Información del prototipo" aria-expanded="false"><i class="bi bi-info-circle" aria-hidden="true"></i></button><div class="dropdown-menu dropdown-menu-end p-3" style="width: 280px" aria-labelledby="notifications"><strong class="d-block mb-2">Avisos del prototipo</strong><p class="small mb-2">Los registros se guardan únicamente en este navegador. Usa datos ficticios.</p><p class="small mb-0">Los totales no acreditan cobros, pagos ni utilidad.</p><a class="small d-block mt-3" data-context href="reportes.html?nuevo=1&tipo=facturacion">Preparar reporte de facturas →</a></div></div><span class="user-avatar d-none d-sm-grid" aria-hidden="true">AD</span></div>
+    </header>
+    <main class="content" id="contenido" tabindex="-1">
+      <div class="page-intro"><div><h1>Proveedores</h1><p>Directorio único para consultar, buscar, editar y clasificar a los proveedores relacionados con facturas recibidas.</p></div><div class="intro-actions"><a class="btn btn-primary" href="#registro" data-write-module="proveedores"><i class="bi bi-plus-lg" aria-hidden="true"></i> &nbsp; Registrar proveedor</a><nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Inicio</a></li><li class="breadcrumb-item">Compras</li><li class="breadcrumb-item active" aria-current="page">Proveedores</li></ol></nav></div></div>
+<p class="local-banner">Demostración local · Usa datos ficticios. Los registros se guardan solo en este navegador.</p>
+      <span data-uml-module="04" hidden></span><div id="local-workspace"></div><details class="panel preview mb-4"><summary><div><h2>Reglas del módulo</h2><p>Alcance y límites de la demostración</p></div></summary><ul class="px-5 pb-4"><li class="mb-2">El RUC identifica al proveedor y no debe repetirse. Editar sus datos conserva los vínculos con facturas recibidas.</li><li class="mb-2">La clasificación por rubro es independiente de la consulta. El proveedor no tiene una cuenta de acceso al sistema.</li></ul></details>
+      <footer class="app-footer"><span>© 2026 Dazzle Services EIRL · Prototipo V4</span><span>Demostración local &nbsp;·&nbsp; <a href="dashboard.html">Inicio</a></span></footer>
+    </main>
+  </div>
+</div>
+<div class="modal fade" id="account-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="modal-title">Mi perfil</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body" id="modal-body"></div></div></div></div>
+<div class="visually-hidden" role="status" aria-live="polite" id="status"></div>
+</body></html>
